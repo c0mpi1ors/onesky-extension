@@ -42,18 +42,17 @@ if (selectItem != null) {
           var translatedSpan = getElementByXpath("/html/body/div[1]/div/main[2]/div/div[2]/div/div[1]/div/div/div[1]/div[1]/div/div[2]/accordion/div/div[2]/div/div[2]/div/div/div[1]/div/ol/li[1]/div/div/div/div[2]/div/div[2]/span")
           console.log( translatedSpan.innerHTML );
           translatedSpan.click(function() { });
-
-          setTimeout(function () {
-            var content = getSubElementByXpath(selectItem, "./translate-string/div/form/div[2]/div[2]/os-tool-translate-string-fragments/div[2]/div[1]/div/div/div/os-tool-translate-string-fragment-to/div/div/textarea")
-            console.log( content.innerHTML );
-            if (content.innerHTML.trim().length > 0) {
-              console.log( 'translate finished' );
-            }
-            var submitButton = getSubElementByXpath(selectItem, "./translate-string/div/form/div[2]/div[2]/os-tool-translate-string-fragments/div[2]/div[2]/div/div[2]/span[1]/span[3]/button")
-            submitButton.click(function() { });
-          }, 1000);
         }
       }
     }
   }
+  setTimeout(function () {
+    var content = getSubElementByXpath(selectItem, "./translate-string/div/form/div[2]/div[2]/os-tool-translate-string-fragments/div[2]/div[1]/div/div/div/os-tool-translate-string-fragment-to/div/div/textarea")
+    console.log( content.innerHTML );
+    if (content.innerHTML.trim().length > 0) {
+      console.log( 'translate finished' );
+    }
+    var submitButton = getSubElementByXpath(selectItem, "./translate-string/div/form/div[2]/div[2]/os-tool-translate-string-fragments/div[2]/div[2]/div/div[2]/span[1]/span[3]/button")
+    submitButton.click(function() { });
+  }, 1000);
 }
