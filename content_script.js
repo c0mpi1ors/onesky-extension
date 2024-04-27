@@ -54,5 +54,16 @@ if (selectItem != null) {
     }
     var submitButton = getSubElementByXpath(selectItem, "./translate-string/div/form/div[2]/div[2]/os-tool-translate-string-fragments/div[2]/div[2]/div/div[2]/span[1]/span[3]/button")
     submitButton.click(function() { });
+
+    setTimeout(function () {
+      console.log( 'check dialog' );
+      var dialog = getElementByXpath("/html/body/div[4]/div/div/div")
+      if (dialog != null) {
+        var cancelButton = getElementByXpath("/html/body/div[4]/div/div/div/div[3]/div/button[2]")
+        if (cancelButton != null) {
+          cancelButton.click(function() { });
+        }
+      }
+    }, 1000);
   }, 1000);
 }
