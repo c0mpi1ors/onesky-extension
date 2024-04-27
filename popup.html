@@ -1,8 +1,40 @@
 <!doctype html>  
 <html>  
     <head><title>activity</title></head>
+<style>
+body {
+  min-width: 300px; /* your desired width */
+  max-width: 100%;
+  position: relative;
+  vertical-align:middle;
+  background-color: #def;
+  
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: row dense;
+  
+  /* extra styles */
+  grid-gap: 0.5rem;
+}
+
+span {
+  grid-column-start: 1;
+  
+  /* extra styles */
+  background-color: #def;
+  padding: 0.5rem;
+}
+
+.second-half {
+  grid-column-start: 2;
+  
+  /* extra styles */
+  background-color: #abc;
+}
+</style>
 <body>
-    <button id="clickactivity">click</button>
+    <h3>OneSky Assist</h3>
+    <span><button id="resolve-one-item-button">Resolve one item</button></span>
     <script src="popup.js"></script> 
 </body>
 </html> 
