@@ -38,7 +38,9 @@ if (selectItem) {
         console.log(response);
         var chineseContent = getSubElementByXpath(selectItem, "./translate-string/div/form/div[2]/div[2]/os-tool-translate-string-fragments/div[2]/div[1]/div/div/div/os-tool-translate-string-fragment-to/div/div/textarea")
         if (chineseContent) {
-          chineseContent.innerHTML = response.farewell
+          chineseContent.value = response.farewell
+          chineseContent.dispatchEvent(new Event('input', { bubbles: true }));
+          console.log("updated :" + chineseContent.innerHTML);
         }
       })();
     }
