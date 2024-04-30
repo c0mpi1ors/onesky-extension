@@ -3,10 +3,24 @@
   "name": "Onesky Extensions",
   "description": "Onesky assist",
   "version": "1.0",
-  "permissions": ["scripting"],
-  "host_permissions": ["<all_urls>"],
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://translate.google.com/*"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": "hello_extensions.png"
-  }
+  },
+  "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "matches": [
+        "https://translate.google.com/*"
+      ]
+    }
+  ]
 }
