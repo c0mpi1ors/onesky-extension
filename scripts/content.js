@@ -9,8 +9,9 @@ chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
     var untranslatedText = request.msg
     var inputTextArea = getElementByXpath("/html/body/c-wiz/div/div[2]/c-wiz/div[2]/c-wiz/div[1]/div[2]/div[2]/c-wiz[1]/span/span/div/textarea");
     if (inputTextArea) {
-      inputTextArea.innerHTML = untranslatedText + "\n";
+      inputTextArea.innerHTML = untranslatedText;
       console.log( "inputTextArea = " + inputTextArea.innerHTML );
+      inputTextArea.dispatchEvent(new Event('input', { bubbles: true }));
       setTimeout(function () {
         console.log( 'get result' );
         var outputTextSpan = getElementByXpath("/html/body/c-wiz/div/div[2]/c-wiz/div[2]/c-wiz/div[1]/div[2]/div[2]/c-wiz[2]/div[1]/div[6]/div/div[1]/span[1]/span/span");
