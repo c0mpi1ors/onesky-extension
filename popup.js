@@ -29,14 +29,3 @@ document.getElementById('resolve-one-item-button').addEventListener('click', inj
 document.getElementById('resolve-one-page-button').addEventListener('click', injectResoveOnePageScript)
 document.getElementById('google-translate-button').addEventListener('click', injectGoogleTranslateScript)
 
-chrome.runtime.onMessage.addListener(
-  function(request, sender, sendResponse) {
-    (async () => {
-      const [tab] = await chrome.tabs.query({url: "https://translate.google.com/*"});
-      const response = await chrome.tabs.sendMessage(tab.id, {"msg":request.greeting});
-      console.log(response);
-      sendResponse({farewell: response.result});
-    })();
-    return true;
-  }
-);
